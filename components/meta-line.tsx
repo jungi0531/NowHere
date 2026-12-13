@@ -2,17 +2,18 @@
 
 import { useSyncExternalStore } from "react";
 
-const LABELS: Record<string, string> = {
-  dawn: "새벽",
-  day: "낮",
-  dusk: "해 질 녘",
-  night: "밤",
-};
+function periodWord(date: Date) {
+  const hour = date.getHours();
+  if (hour < 5 || hour >= 20) return "밤";
+  if (hour < 7) return "새벽";
+  if (hour < 17) return "낮";
+  return "해 질 녘";
+}
 
 function readMeta() {
-  const sky = document.documentElement.dataset.sky ?? "day";
-  const date = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric" }).format(new Date());
-  return `${date} · ${LABELS[sky] ?? "낮"}`;
+  const now = new Date();
+  const date = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric" }).format(now);
+  return `${date} · ${periodWord(now)}`;
 }
 
 export function MetaLine({ className = "" }: { className?: string }) {

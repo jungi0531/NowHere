@@ -44,31 +44,36 @@ export function WelcomeScreen() {
     }
   }
 
+  function action() {
+    return (
+    <div>
+      {auth.demo ? (
+        <Button onClick={continueDemo}>조용히 둘러보기</Button>
+      ) : (
+        <Button onClick={() => void continueWithGoogle()} disabled={pending}>
+          <span className="inline-flex items-center gap-2">
+            <GoogleMark />
+            Google로 들어오기
+          </span>
+        </Button>
+      )}
+      <p className="mt-4 text-center text-[12px] leading-5 text-[var(--muted)] lg:text-left">
+        {auth.demo ? "이 기기에만 잠시 남아요." : "기록은 나에게만 남아요."}
+      </p>
+      {message ? <p className="mt-2 text-center text-[13px] leading-5 text-[var(--clay)] lg:text-left">{message}</p> : null}
+    </div>
+    );
+  }
+
   return (
-    <Frame
-      footer={
+    <Frame footer={action()} footerClassName="lg:hidden">
+      <div className="pt-16 lg:grid lg:min-h-[62vh] lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,22rem)] lg:items-end lg:gap-x-20 lg:pt-[18vh]">
         <div>
-          {auth.demo ? (
-            <Button onClick={continueDemo}>조용히 둘러보기</Button>
-          ) : (
-            <Button onClick={() => void continueWithGoogle()} disabled={pending}>
-              <span className="inline-flex items-center justify-center gap-2">
-                <GoogleMark />
-                Google로 들어오기
-              </span>
-            </Button>
-          )}
-          <p className="mt-4 text-center text-[12px] leading-5 text-[var(--muted)]">
-            {auth.demo ? "이 기기에만 잠시 남아요." : "기록은 나에게만 남아요."}
-          </p>
-          {message ? <p className="mt-2 text-center text-[13px] leading-5 text-[var(--clay)]">{message}</p> : null}
+          <MetaLine />
+          <h1 className="serif mt-16 text-[32px] leading-[1.45] lg:mt-10 lg:text-[64px]">지금여기</h1>
+          <p className="mt-3 max-w-[16rem] text-[15px] leading-[1.7] text-[var(--muted)]">숨 한 번, 지금 여기</p>
         </div>
-      }
-    >
-      <div className="pt-16">
-        <MetaLine />
-        <h1 className="serif mt-16 text-[32px] leading-[1.45]">지금여기</h1>
-        <p className="mt-3 max-w-[16rem] text-[15px] leading-[1.7] text-[var(--muted)]">숨 한 번, 지금 여기</p>
+        <div className="hidden lg:block">{action()}</div>
       </div>
     </Frame>
   );

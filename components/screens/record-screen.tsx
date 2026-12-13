@@ -76,56 +76,61 @@ export function RecordScreen() {
     }
   }
 
-  return (
-    <Frame
-      footer={
-        <div>
-          <Button onClick={() => void save(false)} disabled={saving}>
-            남겨 두기
-          </Button>
-          <Button variant="ghost" onClick={() => void save(true)} disabled={saving}>
-            그냥 일어나기
-          </Button>
-        </div>
-      }
-    >
-      <div className="flex items-center">
-        <BackLink href={backHref} />
+  function actions() {
+    return (
+      <div>
+        <Button onClick={() => void save(false)} disabled={saving}>
+          남겨 두기
+        </Button>
+        <Button variant="ghost" onClick={() => void save(true)} disabled={saving}>
+          그냥 일어나기
+        </Button>
       </div>
-      <h1 className="serif mt-10 text-[32px] leading-[1.45]">한 줄</h1>
-      <p className="mt-3 text-[13px] text-[var(--muted)]">{length}, 여기 있었어요</p>
-      <form
-        className="mt-10"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void save(false);
-        }}
-      >
-        <label htmlFor="note" className="text-[12px] text-[var(--muted)]">
-          오늘 마음에 남은 것
-        </label>
-        <input
-          id="note"
-          value={note}
-          maxLength={NOTE_MAX}
-          enterKeyHint="done"
-          autoComplete="off"
-          placeholder="오늘 고마웠던 것"
-          onChange={(event) => {
-            const next = event.target.value.slice(0, NOTE_MAX);
-            setError(null);
-            setDraft(next);
-            writePending({ ...pending, noteDraft: next });
-          }}
-          className="serif mt-4 w-full border-y border-[var(--line)] bg-transparent py-6 text-[24px] leading-9 text-[var(--ink)] outline-none placeholder:text-[var(--faint)]"
-        />
-        <div className="mt-3 flex items-center justify-between text-[12px] text-[var(--faint)]">
-          <span>{error ?? ""}</span>
-          <span className="num">
-            {note.length}/{NOTE_MAX}
-          </span>
+    );
+  }
+
+  return (
+    <Frame footer={actions()} footerClassName="lg:hidden">
+      <div className="lg:mx-auto lg:flex lg:min-h-[70vh] lg:w-full lg:max-w-[40rem] lg:flex-col lg:justify-center">
+        <div className="flex items-center">
+          <BackLink href={backHref} />
         </div>
-      </form>
+        <h1 className="serif mt-10 text-[32px] leading-[1.45] lg:text-[48px]">한 줄</h1>
+        <p className="mt-3 text-[13px] text-[var(--muted)]">{length}, 여기 있었어요</p>
+        <form
+          className="mt-10"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void save(false);
+          }}
+        >
+          <label htmlFor="note" className="text-[12px] text-[var(--muted)]">
+            오늘 마음에 남은 것
+          </label>
+          <input
+            id="note"
+            value={note}
+            maxLength={NOTE_MAX}
+            enterKeyHint="done"
+            autoComplete="off"
+            placeholder="오늘 고마웠던 것"
+            onChange={(event) => {
+              const next = event.target.value.slice(0, NOTE_MAX);
+              setError(null);
+              setDraft(next);
+              writePending({ ...pending, noteDraft: next });
+            }}
+            className="serif mt-4 w-full border-y border-[var(--line)] bg-transparent py-6 text-[24px] leading-9 text-[var(--ink)] outline-none placeholder:text-[var(--faint)] lg:py-8 lg:text-[32px] lg:leading-[1.45]"
+          />
+          <div className="mt-3 flex items-center justify-between text-[12px] text-[var(--faint)]">
+            <span>{error ?? ""}</span>
+            <span className="num">
+              {note.length}/{NOTE_MAX}
+            </span>
+          </div>
+        </form>
+        <div className="mt-10 hidden lg:block">{actions()}</div>
+      </div>
     </Frame>
   );
 }

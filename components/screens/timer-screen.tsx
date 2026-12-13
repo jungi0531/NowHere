@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/components/auth-provider";
-import { BellToggle } from "@/components/bell-toggle";
+import { SettingsButton } from "@/components/settings-sheet";
 import { Mark } from "@/components/mark";
 import { MetaLine } from "@/components/meta-line";
 import { Splash } from "@/components/splash";
@@ -205,10 +205,10 @@ export function TimerScreen() {
 
   if (status === "ready") {
     return (
-      <Frame footer={<Button onClick={startHere}>앉기</Button>}>
-        <div className="pt-16">
+      <Frame footer={<div className="lg:max-w-[40rem]"><Button onClick={startHere}>앉기</Button></div>}>
+        <div className="pt-16 lg:pt-[16vh]">
           <MetaLine />
-          <p className="num mt-10 text-[72px] leading-none">{minutes}</p>
+          <p className="num mt-10 text-[72px] leading-none lg:text-[140px]">{minutes}</p>
           <p className="mt-4 text-[13px] text-[var(--muted)]">분</p>
         </div>
       </Frame>
@@ -222,7 +222,7 @@ export function TimerScreen() {
       quiet={hidden}
       footer={
         status === "done" ? (
-          <div>
+          <div className="lg:max-w-[40rem]">
             <Button onClick={() => router.push("/record")}>한 줄 남기기</Button>
             {bellHint === "replay" && !muted ? (
               <Button
@@ -237,7 +237,7 @@ export function TimerScreen() {
             ) : null}
           </div>
         ) : (
-          <div>
+          <div className="lg:max-w-[40rem]">
             {status === "paused" ? (
               <Button onClick={resume}>이어가기</Button>
             ) : (
@@ -252,7 +252,7 @@ export function TimerScreen() {
     >
       <div className={`flex items-center justify-between ${hidden ? "chrome is-quiet" : "chrome"}`}>
         <MetaLine />
-        <BellToggle />
+        <SettingsButton />
       </div>
       <div
         className="flex flex-1 flex-col"
@@ -264,10 +264,10 @@ export function TimerScreen() {
           setQuiet((value) => !value);
         }}
       >
-        <div className="pt-[18vh]">
-          {status === "done" ? <Mark className="mb-8 w-5" /> : null}
+        <div className="pt-[18vh] lg:pt-[14vh]">
+          {status === "done" ? <Mark className="mb-8 w-5 lg:w-6" /> : null}
           <p
-            className={`num text-[64px] leading-none ${status === "running" ? "sitting" : ""} ${status === "paused" ? "text-[var(--muted)]" : ""}`}
+            className={`num text-[64px] leading-none lg:text-[120px] xl:text-[168px] ${status === "running" ? "sitting" : ""} ${status === "paused" ? "text-[var(--muted)]" : ""}`}
             aria-hidden
           >
             {formatClock(remaining)}
@@ -275,7 +275,7 @@ export function TimerScreen() {
           {status === "done" || status === "paused" ? (
             <p className="mt-4 text-[13px] leading-6 text-[var(--muted)]">{caption}</p>
           ) : null}
-          <Rule progress={status === "done" ? 1 : progress} />
+          <Rule progress={status === "done" ? 1 : progress} className="lg:max-w-[40rem]" />
         </div>
         <p className="sr-only" aria-live="polite">
           {live}
@@ -294,10 +294,10 @@ export function TimerScreen() {
   );
 }
 
-function Rule({ progress }: { progress: number }) {
+function Rule({ progress, className = "" }: { progress: number; className?: string }) {
   const amount = Math.min(100, Math.max(0, progress * 100));
   return (
-    <div className="mt-6 h-px w-full bg-[var(--line)]" aria-hidden>
+    <div className={`mt-6 h-px w-full bg-[var(--line)] lg:mt-10 ${className}`} aria-hidden>
       <div className="h-px bg-[var(--sage)]" style={{ width: `${amount}%` }} />
     </div>
   );

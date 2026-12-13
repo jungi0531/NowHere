@@ -25,7 +25,9 @@ export function DurationPicker({ mode, preset, customText, onPreset, onCustom, o
   }
 
   return (
-    <div role="group" aria-label="명상 시간" className="border-t border-[var(--line)]">
+    <div>
+      <p className="mb-2 text-right text-[12px] leading-4 text-[var(--faint)]">분</p>
+      <div role="group" aria-label="명상 시간" className="border-t border-[var(--line)]">
       {PRESET_MINUTES.map((minutes) => {
         const selected = mode === "preset" && preset === minutes;
         return (
@@ -38,12 +40,11 @@ export function DurationPicker({ mode, preset, customText, onPreset, onCustom, o
               onPreset(minutes);
               tickle();
             }}
-            className="press flex h-14 w-full items-baseline justify-between border-b border-[var(--line)]"
+            className="press flex h-14 w-full items-center border-b border-[var(--line)]"
           >
             <span className={`num leading-none ${selected ? "text-[32px] text-[var(--ink)]" : "text-[22px] text-[var(--faint)]"}`}>
               {minutes}
             </span>
-            <span className="text-[13px] leading-6 text-[var(--faint)]">분</span>
           </button>
         );
       })}
@@ -54,12 +55,11 @@ export function DurationPicker({ mode, preset, customText, onPreset, onCustom, o
           onCustom();
           tickle();
         }}
-        className="press flex h-14 w-full items-baseline justify-between border-b border-[var(--line)]"
+        className="press flex h-14 w-full items-center border-b border-[var(--line)]"
       >
         <span className={mode === "custom" && customValid ? "num text-[32px] leading-none text-[var(--ink)]" : "serif text-[22px] leading-[1.45] text-[var(--faint)]"}>
           {mode === "custom" && customValid ? customValue : "직접"}
         </span>
-        <span className="text-[13px] leading-6 text-[var(--faint)]">{mode === "custom" ? "분" : ""}</span>
       </button>
       {mode === "custom" ? (
         <div className="flex items-center justify-between py-4">
@@ -92,6 +92,7 @@ export function DurationPicker({ mode, preset, customText, onPreset, onCustom, o
           </button>
         </div>
       ) : null}
+      </div>
     </div>
   );
 }

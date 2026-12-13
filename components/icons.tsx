@@ -12,22 +12,6 @@ export function ChevronLeft() {
   );
 }
 
-export function SoundIcon({ muted }: { muted: boolean }) {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M4 10v4h3.2L12 18.2V5.8L7.2 10H4z" fill="currentColor" />
-      {muted ? (
-        <path d="M16 9.5 21.5 15M21.5 9.5 16 15" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      ) : (
-        <>
-          <path d="M16 9.2a4.2 4.2 0 0 1 0 5.6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-          <path d="M18.3 7a7 7 0 0 1 0 10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-        </>
-      )}
-    </svg>
-  );
-}
-
 export function GoogleMark() {
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>

@@ -6,7 +6,7 @@
 }
 
 :root,
-[data-sky="day"] {
+[data-theme="light"] {
   --paper: #f4efe6;
   --card: #fbf7f0;
   --ink: #2c2622;
@@ -20,20 +20,7 @@
   color-scheme: light;
 }
 
-[data-sky="dawn"] {
-  --paper: #f6efe6;
-  --card: #f6efe6;
-}
-
-[data-sky="dusk"] {
-  --paper: #efe4d6;
-  --card: #efe4d6;
-  --ink: #2a221c;
-  --muted: #6d5e52;
-  --eye: #efe4d6;
-}
-
-[data-sky="night"] {
+[data-theme="dark"] {
   --paper: #161311;
   --card: #221e1a;
   --ink: #f3ece3;
@@ -71,7 +58,7 @@ body::before {
   mix-blend-mode: multiply;
 }
 
-[data-sky="night"] body::before {
+[data-theme="dark"] body::before {
   mix-blend-mode: overlay;
 }
 
@@ -125,6 +112,25 @@ input {
   width: 100%;
   max-width: 480px;
   flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .stage {
+    max-width: 680px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    max-width: 1120px;
+    padding-right: 4.5rem;
+    padding-left: 4.5rem;
+  }
+
+  .dock {
+    padding-right: 0;
+    padding-left: 0;
+  }
 }
 
 .dock {

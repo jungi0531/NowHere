@@ -10,16 +10,18 @@ export function Frame({
   children,
   footer,
   quiet = false,
+  footerClassName = "",
 }: {
   children: ReactNode;
   footer?: ReactNode;
   quiet?: boolean;
+  footerClassName?: string;
 }) {
   return (
     <div className="stage">
-      <div className="flex flex-1 flex-col px-7 pt-[max(1.25rem,env(safe-area-inset-top))]">{children}</div>
+      <div className="flex flex-1 flex-col px-7 pt-[max(1.25rem,env(safe-area-inset-top))] lg:px-0">{children}</div>
       {footer ? (
-        <div className={`dock ${quiet ? "chrome is-quiet" : "chrome"}`}>{footer}</div>
+        <div className={`dock ${quiet ? "chrome is-quiet" : "chrome"} ${footerClassName}`}>{footer}</div>
       ) : (
         <div className="pb-[max(1.25rem,env(safe-area-inset-bottom))]" />
       )}
@@ -111,7 +113,7 @@ export function Sheet({
   if (!open || typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end justify-center">
+    <div className="fixed inset-0 z-50 flex items-end justify-center lg:items-center lg:px-8">
       <button type="button" className="absolute inset-0 bg-black/35" aria-label="닫기" onClick={onPrimary} />
       <div
         role="dialog"
@@ -119,7 +121,7 @@ export function Sheet({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         ref={panelRef}
-        className="sheet-up relative w-full max-w-[480px] rounded-none border-t border-[var(--line)] bg-[var(--paper)] px-7 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+        className="sheet-up relative w-full max-w-[480px] rounded-none border-t border-[var(--line)] bg-[var(--paper)] px-7 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:max-w-[440px] lg:border lg:border-[var(--line)]"
       >
         <div className="mb-6 h-px w-8 bg-[var(--ink)]" />
         <h2 id={titleId} className="serif text-[26px]">

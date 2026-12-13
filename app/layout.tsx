@@ -4,6 +4,8 @@ import "@fontsource-variable/pretendard/dynamic-subset.css";
 import "@fontsource-variable/pretendard";
 import { AuthBridge } from "@/components/auth-provider";
 import { PwaRegister } from "@/components/pwa-register";
+import { ThemeBridge } from "@/components/theme-bridge";
+import { THEME_INIT } from "@/lib/theme";
 import "./globals.css";
 
 const gowun = Gowun_Batang({
@@ -21,13 +23,6 @@ const notoSerif = Noto_Serif_KR({
   display: "swap",
   preload: false,
 });
-
-const skyScript = `(function(){
-  var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  var h = new Date().getHours();
-  var phase = dark ? "night" : h < 5 || h >= 20 ? "night" : h < 7 ? "dawn" : h < 17 ? "day" : "dusk";
-  document.documentElement.dataset.sky = phase;
-})();`;
 
 export const metadata: Metadata = {
   title: {
@@ -73,8 +68,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko" className={`${gowun.variable} ${notoSerif.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: skyScript }} />
+        <ThemeBridge />
         <AuthBridge />
         {children}
         <PwaRegister />
