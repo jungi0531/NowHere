@@ -1,22 +1,10 @@
-# dependencies
-node_modules/
-
-# Expo
-.expo/
-dist/
-web-build/
-
-# native output
-/android
-/ios
-
-# local env
+node_modules
+AGENTS.md
+.next
+out
+.vercel
 .env
-.env.local
 .env*.local
-
-# TypeScript
-*.tsbuildinfo
-
-# macOS
+*.log
 .DS_Store
+tsconfig.tsbuildinfo

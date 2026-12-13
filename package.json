@@ -1,37 +1,33 @@
 {
   "name": "nowhere",
-  "version": "1.0.0",
   "private": true,
-  "main": "expo-router/entry",
+  "version": "0.1.0",
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web",
-    "lint": "eslint app features entities shared infrastructure",
-    "typecheck": "tsc --noEmit",
-    "verify": "python3 scripts/verify.py"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --import tsx --test lib/*.test.ts"
   },
   "dependencies": {
-    "expo": "~55.0.17",
-    "expo-av": "^16.0.8",
-    "expo-constants": "~55.0.15",
-    "expo-file-system": "~55.0.17",
-    "expo-linking": "~55.0.14",
-    "expo-router": "~55.0.13",
-    "expo-status-bar": "~55.0.5",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "react-native": "0.83.6",
-    "react-native-safe-area-context": "~5.6.2",
-    "react-native-screens": "~4.23.0",
-    "react-native-web": "~0.21.0",
-    "zustand": "^5.0.12"
+    "@fontsource-variable/pretendard": "^5.2.2",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/react": "~19.2.2",
-    "eslint": "^9.39.1",
-    "eslint-config-expo": "^10.0.0",
-    "typescript": "~5.9.2"
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
   }
 }
