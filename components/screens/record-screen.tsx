@@ -92,7 +92,7 @@ export function RecordScreen() {
       <div className="flex items-center">
         <BackLink href={backHref} />
       </div>
-      <h1 className="serif mt-10 text-[34px]">한 줄</h1>
+      <h1 className="serif mt-10 text-[32px] leading-[1.45]">한 줄</h1>
       <p className="mt-3 text-[13px] text-[var(--muted)]">{length}, 여기 있었어요</p>
       <form
         className="mt-10"

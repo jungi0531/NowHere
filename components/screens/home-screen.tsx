@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useSyncExternalStore } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { BellToggle } from "@/components/bell-toggle";
+import { Mark } from "@/components/mark";
 import { DurationPicker } from "@/components/duration-picker";
 import { MetaLine } from "@/components/meta-line";
 import { Splash } from "@/components/splash";
@@ -112,15 +113,18 @@ export function HomeScreen() {
 
   return (
     <Frame footer={footer}>
-      <div className="chrome flex items-center justify-end gap-1">
-        <BellToggle preview />
-        <Link href="/history" className="press rounded-full px-3 py-2 text-[14px] text-[var(--muted)]">
-          기록
-        </Link>
+      <div className="flex h-11 items-center justify-between">
+        <Mark className="w-7" />
+        <div className="flex items-center">
+          <BellToggle preview />
+          <Link href="/history" className="press grid h-11 items-center px-3 text-[14px] leading-6 text-[var(--muted)]">
+            기록
+          </Link>
+        </div>
       </div>
-      <div className="mt-10">
+      <div className="mt-8">
         <MetaLine />
-        <h1 className="serif mt-6 text-[34px] leading-tight">오늘의 숨</h1>
+        <h1 className="serif mt-6 text-[32px] leading-[1.45]">오늘의 숨</h1>
         <p className="mt-2 min-h-5 text-[13px] text-[var(--muted)]">
           {summary && summary.streak >= 2 ? `${summary.streak}일째` : summary?.streak === 1 ? "오늘도" : ""}
           {auth.demo ? `${summary && summary.streak > 0 ? " · " : ""}이 기기에만` : ""}

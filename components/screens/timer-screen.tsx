@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { BellToggle } from "@/components/bell-toggle";
+import { Mark } from "@/components/mark";
 import { MetaLine } from "@/components/meta-line";
 import { Splash } from "@/components/splash";
 import { Button, Frame, Sheet } from "@/components/ui";
@@ -255,7 +256,7 @@ export function TimerScreen() {
         <BellToggle />
       </div>
       <div
-        className="flex flex-1 flex-col pt-16"
+        className="flex flex-1 flex-col"
         onPointerDown={(event) => {
           unlockBell();
           if (status !== "running") return;
@@ -264,14 +265,28 @@ export function TimerScreen() {
           setQuiet((value) => !value);
         }}
       >
-        <p className={`num text-[72px] leading-none ${status === "paused" ? "text-[var(--muted)]" : ""}`} aria-hidden>
-          {formatClock(remaining)}
-        </p>
-        <div className="mt-8 flex items-baseline justify-between">
-          <p className="text-[13px] text-[var(--muted)]">{caption || "남음"}</p>
-          <p className="text-[13px] text-[var(--muted)]">{detail || `${minutes}분`}</p>
+        <div className="pt-[10vh]">
+          {status === "done" ? <Mark mood="done" className="mb-6 w-7" /> : null}
+          <p
+            className={`num text-[64px] leading-none ${status === "running" ? "sitting" : ""} ${status === "paused" ? "text-[var(--muted)]" : ""}`}
+            aria-hidden
+          >
+            {formatClock(remaining)}
+          </p>
+          <div className="mt-6 flex items-baseline justify-between">
+            <p className="text-[13px] leading-6 text-[var(--muted)]">{caption || "남음"}</p>
+            <p className="text-[13px] leading-6 text-[var(--clay)]">{detail || `${minutes}분`}</p>
+          </div>
+          <Rule progress={status === "done" ? 1 : progress} />
         </div>
-        <Rule progress={status === "done" ? 1 : progress} />
+        <div className="mt-auto pb-6">
+          <MetaLine />
+          {status === "running" ? (
+            <p className={`mt-3 text-[13px] leading-6 text-[var(--faint)] ${hidden ? "chrome is-quiet" : "chrome"}`}>
+              화면을 누르면 다시 보여요
+            </p>
+          ) : null}
+        </div>
         <p className="sr-only" aria-live="polite">
           {live}
         </p>
@@ -292,8 +307,8 @@ export function TimerScreen() {
 function Rule({ progress }: { progress: number }) {
   const amount = Math.min(100, Math.max(0, progress * 100));
   return (
-    <div className="mt-4 h-px w-full bg-[var(--line)]" aria-hidden>
-      <div className="h-px bg-[var(--ink)]" style={{ width: `${amount}%` }} />
+    <div className="mt-4 h-0.5 w-full bg-[var(--line)]" aria-hidden>
+      <div className="h-0.5 bg-[var(--sage)]" style={{ width: `${amount}%` }} />
     </div>
   );
 }

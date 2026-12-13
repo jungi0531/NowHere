@@ -35,7 +35,7 @@ export function Button({ variant = "primary", className = "", onClick, children,
   const look =
     variant === "ghost"
       ? "h-11 bg-transparent text-[14px] text-[var(--muted)]"
-      : "h-14 border-t border-[var(--ink)] bg-transparent text-left text-[22px] text-[var(--ink)] disabled:opacity-35";
+      : "h-14 bg-[var(--sage)] px-4 text-left text-[22px] leading-[1.45] text-[#243028] disabled:opacity-40";
 
   return (
     <button

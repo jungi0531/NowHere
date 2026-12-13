@@ -38,12 +38,12 @@ export function DurationPicker({ mode, preset, customText, onPreset, onCustom, o
               onPreset(minutes);
               tickle();
             }}
-            className="press flex h-14 w-full items-baseline justify-between border-b border-[var(--line)]"
+            className={`press flex h-14 w-full items-baseline justify-between border-b border-[var(--line)] ${selected ? "border-l-2 border-l-[var(--sage)] pl-3" : "pl-[14px]"}`}
           >
-            <span className={`num leading-none ${selected ? "text-[32px] text-[var(--ink)]" : "text-[20px] text-[var(--faint)]"}`}>
+            <span className={`num leading-none ${selected ? "text-[32px] text-[var(--clay)]" : "text-[22px] text-[var(--faint)]"}`}>
               {minutes}
             </span>
-            <span className={`text-[13px] ${selected ? "text-[var(--ink)]" : "text-[var(--faint)]"}`}>분</span>
+            <span className={`text-[13px] leading-6 ${selected ? "text-[var(--sage)]" : "text-[var(--faint)]"}`}>분</span>
           </button>
         );
       })}
@@ -54,13 +54,13 @@ export function DurationPicker({ mode, preset, customText, onPreset, onCustom, o
           onCustom();
           tickle();
         }}
-        className="press flex h-14 w-full items-baseline justify-between border-b border-[var(--line)]"
+        className={`press flex h-14 w-full items-baseline justify-between border-b border-[var(--line)] ${mode === "custom" ? "border-l-2 border-l-[var(--sage)] pl-3" : "pl-[14px]"}`}
       >
-        <span className={`num leading-none ${mode === "custom" ? "text-[32px] text-[var(--ink)]" : "text-[20px] text-[var(--faint)]"}`}>
+        <span className={mode === "custom" && customValid ? "num text-[32px] leading-none text-[var(--clay)]" : "serif text-[22px] leading-[1.45] text-[var(--faint)]"}>
           {mode === "custom" && customValid ? customValue : "직접"}
         </span>
-        <span className={`text-[13px] ${mode === "custom" ? "text-[var(--ink)]" : "text-[var(--faint)]"}`}>
-          {mode === "custom" ? "분" : ""}
+        <span className={`text-[13px] leading-6 ${mode === "custom" ? "text-[var(--sage)]" : "text-[var(--faint)]"}`}>
+          {mode === "custom" ? "분" : "고르기"}
         </span>
       </button>
       {mode === "custom" ? (
@@ -70,7 +70,7 @@ export function DurationPicker({ mode, preset, customText, onPreset, onCustom, o
             aria-label="5분 줄이기"
             disabled={!customValid || customValue <= MIN_MINUTES}
             onClick={() => bump(-5)}
-            className="press num text-[28px] text-[var(--ink)] disabled:opacity-30"
+            className="press num grid h-11 w-11 place-items-center text-[28px] text-[var(--clay)] disabled:opacity-30"
           >
             −
           </button>
@@ -88,7 +88,7 @@ export function DurationPicker({ mode, preset, customText, onPreset, onCustom, o
             aria-label="5분 늘리기"
             disabled={customValid && customValue >= MAX_MINUTES}
             onClick={() => bump(5)}
-            className="press num text-[28px] text-[var(--ink)] disabled:opacity-30"
+            className="press num grid h-11 w-11 place-items-center text-[28px] text-[var(--clay)] disabled:opacity-30"
           >
             +
           </button>

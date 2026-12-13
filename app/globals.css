@@ -39,8 +39,8 @@
   --ink: #f3ece3;
   --muted: #b3a496;
   --faint: #8c7d70;
-  --sage: #8faf9c;
-  --clay: #c9aa94;
+  --sage: #b7cfc0;
+  --clay: #d4b59a;
   --eye: #161311;
   --line: rgba(243, 236, 227, 0.16);
   --grain: 0.07;
@@ -131,7 +131,21 @@ input {
   position: sticky;
   bottom: 0;
   background: var(--paper);
-  padding: 1.5rem 1.5rem max(1rem, env(safe-area-inset-bottom));
+  padding: 1rem 1.5rem max(1.25rem, env(safe-area-inset-bottom));
+}
+
+@keyframes sit {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+.sitting {
+  animation: sit 6.5s ease-in-out infinite;
 }
 
 @keyframes screen-in {
@@ -195,7 +209,8 @@ input {
 @media (prefers-reduced-motion: reduce) {
   .screen-in,
   .sheet-up,
-  .chrome {
+  .chrome,
+  .sitting {
     animation: none;
     transition: none;
   }

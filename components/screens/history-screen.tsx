@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { authActions, useAuth } from "@/components/auth-provider";
-import { Mark } from "@/components/mark";
 import { MetaLine } from "@/components/meta-line";
 import { Splash } from "@/components/splash";
 import { BackLink, Button, Frame, Sheet } from "@/components/ui";
@@ -49,7 +48,7 @@ export function HistoryScreen() {
       <div className="flex items-center justify-between">
         <div className="flex items-center">
           <BackLink href="/home" />
-          <h1 className="serif text-[28px]">그동안</h1>
+          <h1 className="serif text-[28px] leading-[1.45]">그동안</h1>
         </div>
         <button
           type="button"
@@ -79,8 +78,7 @@ export function HistoryScreen() {
 
       {empty ? (
         <div className="pt-16">
-          <Mark className="w-8" />
-          <h2 className="serif mt-6 text-[34px]">아직 비어 있어요</h2>
+          <h2 className="serif text-[32px] leading-[1.45]">아직 비어 있어요</h2>
           <p className="mt-3 text-[15px] text-[var(--muted)]">첫 숨을 골라 볼까요</p>
         </div>
       ) : null}
