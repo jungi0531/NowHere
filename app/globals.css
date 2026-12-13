@@ -1,52 +1,109 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #191f28;
-  --color-ink-press: #333d4b;
-  --color-stone: #4e5968;
-  --color-pebble: #6b7684;
-  --color-line: #e5e8eb;
-  --color-canvas: #f2f4f6;
-  --color-mist: #e7f2eb;
-  --color-leaf: #2f5d45;
-  --color-leaf-press: #244a37;
-  --color-leaf-soft: #b7d4c2;
-  --color-sand: #f4ebe1;
-  --color-bark: #6b4e38;
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
 }
 
+:root,
+[data-sky="day"] {
+  --paper: #f4efe6;
+  --card: #fbf7f0;
+  --ink: #2c2622;
+  --muted: #6f645a;
+  --faint: #a39486;
+  --sage: #9db5a4;
+  --clay: #c4a48e;
+  --eye: #f4efe6;
+  --line: rgba(44, 38, 34, 0.1);
+  --cta: #e5efe6;
+  --cta-ink: #243028;
+  --glow: rgba(157, 181, 164, 0.55);
+  --glow-soft: rgba(196, 164, 142, 0.28);
+  --shadow: 0 12px 40px rgba(70, 48, 28, 0.08);
+  --sky: linear-gradient(180deg, #fbf6ee 0%, #f3ece2 42%, #e7efe8 100%);
+  --grain: 0.09;
+  color-scheme: light;
+}
+
+[data-sky="dawn"] {
+  --paper: #f7efe6;
+  --card: #fff8f2;
+  --sky: linear-gradient(180deg, #f8e4d4 0%, #f6efe6 46%, #e6efe6 100%);
+  --glow: rgba(212, 166, 140, 0.45);
+  --glow-soft: rgba(157, 181, 164, 0.35);
+}
+
+[data-sky="dusk"] {
+  --paper: #f0e4d6;
+  --card: #f8efe6;
+  --ink: #2a221c;
+  --muted: #6d5e52;
+  --eye: #f0e4d6;
+  --sky: linear-gradient(180deg, #f0cbb4 0%, #edd9c8 38%, #e4ddd4 100%);
+  --glow: rgba(196, 140, 110, 0.4);
+  --glow-soft: rgba(120, 110, 150, 0.18);
+}
+
+[data-sky="night"] {
+  --paper: #161311;
+  --card: #221e1a;
+  --ink: #f3ece3;
+  --muted: #b3a496;
+  --faint: #8c7d70;
+  --sage: #8faf9c;
+  --clay: #c9aa94;
+  --eye: #161311;
+  --line: rgba(243, 236, 227, 0.12);
+  --cta: #2c3b34;
+  --cta-ink: #f3ece3;
+  --glow: rgba(143, 175, 156, 0.35);
+  --glow-soft: rgba(201, 170, 148, 0.16);
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --sky: linear-gradient(180deg, #100e0c 0%, #1a1714 48%, #1c2824 100%);
+  --grain: 0.14;
+  color-scheme: dark;
+}
+
 html {
   height: 100%;
-  color-scheme: light;
+  background: var(--paper);
 }
 
 body {
   min-height: 100%;
-  background: #fff;
-  color: var(--color-ink);
+  background: var(--sky);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-@media (min-width: 768px) {
-  body {
-    background: var(--color-canvas);
-  }
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+[data-sky="night"] body::before {
+  mix-blend-mode: overlay;
 }
 
 ::selection {
-  background: #d7ebdd;
+  background: color-mix(in srgb, var(--sage) 45%, transparent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-leaf);
+  outline: 2px solid var(--sage);
   outline-offset: 3px;
 }
 
-input:focus-visible {
+input:focus-visible,
+textarea:focus-visible {
   outline: none;
 }
 
@@ -65,69 +122,131 @@ button:disabled {
 }
 
 input {
-  caret-color: var(--color-leaf);
+  caret-color: var(--sage);
+}
+
+.serif {
+  font-family: var(--font-serif), "Apple SD Gothic Neo", serif;
+  font-weight: 400;
+}
+
+.num {
+  font-family: var(--font-num), var(--font-serif), serif;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  margin-inline: auto;
+  display: flex;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 480px;
+  flex-direction: column;
+}
+
+.dock {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(to top, var(--paper) 58%, transparent);
+  padding: 2rem 1.5rem max(1rem, env(safe-area-inset-bottom));
+}
+
+.journal {
+  background: var(--card);
+  box-shadow: var(--shadow);
 }
 
 @keyframes screen-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .screen-in {
-  animation: screen-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: screen-in 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes breathe {
+@keyframes orb {
   0%,
   100% {
-    transform: translateY(0);
+    transform: scale(0.94);
   }
   50% {
-    transform: translateY(3px);
+    transform: scale(1);
   }
 }
 
-.breathe {
-  animation: breathe 5.6s ease-in-out infinite;
+.orb {
+  width: min(78vw, 320px);
+  height: min(78vw, 320px);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 50% 42%, var(--glow), transparent 58%),
+    radial-gradient(circle at 50% 68%, var(--glow-soft), transparent 70%);
+  animation: orb 5.6s ease-in-out infinite;
+}
+
+.orb.is-still {
+  animation: none;
+  transform: scale(0.98);
 }
 
 @keyframes sheet-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .sheet-up {
-  animation: sheet-up 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: sheet-up 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .press {
   transition:
-    transform 140ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    background-color 140ms ease,
-    opacity 140ms ease;
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    opacity 220ms ease;
 }
 
 .press:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
+}
+
+.chrome {
+  transition: opacity 1100ms ease;
+}
+
+.chrome.is-quiet {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.durations {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+.durations::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .screen-in,
-  .breathe,
-  .sheet-up {
+  .orb,
+  .sheet-up,
+  .chrome {
     animation: none;
+    transition: none;
   }
 
   .press,

@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/components/auth-provider";
-import { Monk } from "@/components/monk";
 import { Splash } from "@/components/splash";
 import { BackLink, Button, Frame } from "@/components/ui";
 import { NOTE_MAX } from "@/lib/constants";
@@ -45,14 +44,13 @@ export function RecordScreen() {
 
   const note = draft ?? pending.noteDraft;
   const length = formatSessionLength(pending.actualSeconds, pending.plannedSeconds);
-  const backHref =
-    timer?.status === "done" ? `/timer?m=${timer.plannedSeconds / 60}` : "/home";
+  const backHref = timer?.status === "done" ? `/timer?m=${timer.plannedSeconds / 60}` : "/home";
 
   async function save(allowEmpty: boolean) {
     if (savingRef.current || !pending) return;
     const trimmed = (draft ?? pending.noteDraft).trim();
     if (!allowEmpty && trimmed.length === 0) {
-      setError("한 줄을 적거나, 없이 저장해 주세요.");
+      setError("한 줄을 적거나, 없이 남겨 두세요.");
       return;
     }
     savingRef.current = true;
@@ -74,7 +72,7 @@ export function RecordScreen() {
       console.error(caught);
       savingRef.current = false;
       setSaving(false);
-      setError(caught instanceof Error ? caught.message : "저장하지 못했어요. 연결을 확인하고 다시 시도해 주세요.");
+      setError(caught instanceof Error ? caught.message : "남기지 못했어요. 연결을 확인하고 다시 시도해 주세요.");
     }
   }
 
@@ -83,10 +81,10 @@ export function RecordScreen() {
       footer={
         <div>
           <Button onClick={() => void save(false)} disabled={saving}>
-            저장하기
+            남겨 두기
           </Button>
           <Button variant="ghost" onClick={() => void save(true)} disabled={saving}>
-            한 줄 없이 저장
+            그냥 일어나기
           </Button>
         </div>
       }
@@ -94,43 +92,40 @@ export function RecordScreen() {
       <div className="flex items-center">
         <BackLink href={backHref} />
       </div>
-      <div className="mt-6 flex items-end justify-between">
-        <div>
-          <h1 className="text-[28px] font-semibold tracking-tight">한 줄만 남겨 둘게요</h1>
-          <p className="mt-2 text-[15px] text-stone">{length} 동안 여기 있었어요</p>
-        </div>
-        <Monk mood="done" className="w-[72px]" />
-      </div>
+      <h1 className="serif mt-8 text-[34px]">한 줄</h1>
       <form
-        className="mt-10"
+        className="mt-8"
         onSubmit={(event) => {
           event.preventDefault();
           void save(false);
         }}
       >
-        <label htmlFor="note" className="text-[15px] font-medium leading-6 text-bark">
-          오늘 감사한 것, 또는 나를 칭찬할 것
-        </label>
-        <input
-          id="note"
-          value={note}
-          maxLength={NOTE_MAX}
-          enterKeyHint="done"
-          autoComplete="off"
-          placeholder="가만히 앉아 있을 수 있었어요"
-          onChange={(event) => {
-            const next = event.target.value.slice(0, NOTE_MAX);
-            setError(null);
-            setDraft(next);
-            writePending({ ...pending, noteDraft: next });
-          }}
-          className="mt-3 w-full border-b-2 border-line bg-transparent py-4 text-[22px] font-medium text-ink outline-none placeholder:text-pebble focus:border-leaf"
-        />
-        <div className="mt-2 flex items-center justify-between text-[12px] text-pebble">
-          <span>{error ?? ""}</span>
-          <span>
-            {note.length}/{NOTE_MAX}
-          </span>
+        <div className="journal rounded-[28px] px-6 py-8">
+          <p className="text-[13px] text-[var(--muted)]">{length}, 여기 있었어요</p>
+          <label htmlFor="note" className="sr-only">
+            오늘 마음에 남은 것
+          </label>
+          <input
+            id="note"
+            value={note}
+            maxLength={NOTE_MAX}
+            enterKeyHint="done"
+            autoComplete="off"
+            placeholder="오늘 고마웠던 것"
+            onChange={(event) => {
+              const next = event.target.value.slice(0, NOTE_MAX);
+              setError(null);
+              setDraft(next);
+              writePending({ ...pending, noteDraft: next });
+            }}
+            className="serif mt-6 w-full bg-transparent text-[24px] leading-9 text-[var(--ink)] outline-none placeholder:text-[var(--faint)]"
+          />
+          <div className="mt-6 flex items-center justify-between text-[12px] text-[var(--faint)]">
+            <span>{error ?? ""}</span>
+            <span>
+              {note.length}/{NOTE_MAX}
+            </span>
+          </div>
         </div>
       </form>
     </Frame>

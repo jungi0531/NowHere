@@ -6,32 +6,37 @@ import { createPortal } from "react-dom";
 import { ChevronLeft } from "@/components/icons";
 import { tickle } from "@/lib/haptics";
 
-export function Frame({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
+export function Frame({
+  children,
+  footer,
+  quiet = false,
+}: {
+  children: ReactNode;
+  footer?: ReactNode;
+  quiet?: boolean;
+}) {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-white md:border-x md:border-line">
-      <div className="flex flex-1 flex-col px-6 pt-[max(0.75rem,env(safe-area-inset-top))]">{children}</div>
+    <div className="stage">
+      <div className="flex flex-1 flex-col px-7 pt-[max(1.25rem,env(safe-area-inset-top))]">{children}</div>
       {footer ? (
-        <div className="sticky bottom-0 bg-gradient-to-t from-white from-60% to-transparent px-6 pt-8 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          {footer}
-        </div>
+        <div className={`dock ${quiet ? "chrome is-quiet" : "chrome"}`}>{footer}</div>
       ) : (
-        <div className="pb-[max(1rem,env(safe-area-inset-bottom))]" />
+        <div className="pb-[max(1.25rem,env(safe-area-inset-bottom))]" />
       )}
     </div>
   );
 }
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "ink" | "ghost";
-};
-
-const variants = {
-  primary: "h-14 bg-leaf text-white active:bg-leaf-press disabled:bg-line disabled:text-[#8b95a1]",
-  ink: "h-14 bg-ink text-white active:bg-ink-press disabled:bg-line disabled:text-[#8b95a1]",
-  ghost: "h-12 bg-transparent font-medium text-stone",
+  variant?: "primary" | "ghost";
 };
 
 export function Button({ variant = "primary", className = "", onClick, children, ...props }: ButtonProps) {
+  const look =
+    variant === "ghost"
+      ? "h-12 bg-transparent font-medium text-[var(--muted)]"
+      : "h-14 bg-[var(--cta)] text-[var(--cta-ink)] shadow-[var(--shadow)] disabled:opacity-40";
+
   return (
     <button
       type="button"
@@ -40,7 +45,7 @@ export function Button({ variant = "primary", className = "", onClick, children,
         if (!props.disabled) tickle();
         onClick?.(event);
       }}
-      className={`press w-full rounded-2xl text-[17px] font-semibold disabled:pointer-events-none ${variants[variant]} ${className}`}
+      className={`press w-full rounded-full text-[16px] disabled:pointer-events-none ${look} ${className}`}
     >
       {children}
     </button>
@@ -52,7 +57,7 @@ export function BackLink({ href, label = "뒤로" }: { href: string; label?: str
     <Link
       href={href}
       aria-label={label}
-      className="press -ml-2 grid h-11 w-11 place-items-center rounded-full text-ink"
+      className="press -ml-2 grid h-11 w-11 place-items-center rounded-full text-[var(--ink)]"
     >
       <ChevronLeft />
     </Link>
@@ -107,23 +112,23 @@ export function Sheet({
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center">
-      <button type="button" className="absolute inset-0 bg-ink/40" aria-label="닫기" onClick={onPrimary} />
+      <button type="button" className="absolute inset-0 bg-black/35" aria-label="닫기" onClick={onPrimary} />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         ref={panelRef}
-        className="sheet-up relative w-full max-w-[480px] rounded-t-3xl bg-white px-6 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+        className="sheet-up relative w-full max-w-[480px] rounded-t-[28px] bg-[var(--card)] px-7 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
       >
-        <div className="mx-auto mb-5 h-1 w-10 rounded-full bg-line" />
-        <h2 id={titleId} className="text-[22px] font-semibold tracking-tight">
+        <div className="mx-auto mb-6 h-px w-10 bg-[var(--line)]" />
+        <h2 id={titleId} className="serif text-[26px]">
           {title}
         </h2>
-        <p id={descriptionId} className="mt-2 text-[15px] leading-6 text-stone">
+        <p id={descriptionId} className="mt-3 text-[15px] leading-7 text-[var(--muted)]">
           {description}
         </p>
-        <div className="mt-6 flex flex-col">
+        <div className="mt-8 flex flex-col">
           <Button onClick={onPrimary}>{primaryLabel}</Button>
           <Button variant="ghost" onClick={onSecondary}>
             {secondaryLabel}

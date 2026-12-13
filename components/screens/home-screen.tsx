@@ -7,7 +7,6 @@ import { useSyncExternalStore } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { BellToggle } from "@/components/bell-toggle";
 import { DurationPicker } from "@/components/duration-picker";
-import { Monk } from "@/components/monk";
 import { Splash } from "@/components/splash";
 import { Button, Frame } from "@/components/ui";
 import { setBellHint, unlockBell } from "@/lib/bell";
@@ -79,7 +78,7 @@ export function HomeScreen() {
 
   let footer = (
     <Button onClick={() => selectedMinutes && begin(selectedMinutes)} disabled={!selectedMinutes}>
-      시작하기
+      앉기
     </Button>
   );
 
@@ -88,7 +87,7 @@ export function HomeScreen() {
       <div className="flex flex-col">
         <Button onClick={() => router.push("/record")}>한 줄 남기기</Button>
         <Button variant="ghost" onClick={() => selectedMinutes && begin(selectedMinutes)} disabled={!selectedMinutes}>
-          새로 시작하기
+          새로 앉기
         </Button>
       </div>
     );
@@ -101,10 +100,10 @@ export function HomeScreen() {
             router.push(`/timer?m=${timer.plannedSeconds / 60}`);
           }}
         >
-          이어서 머물기
+          이어서
         </Button>
         <Button variant="ghost" onClick={() => selectedMinutes && begin(selectedMinutes)} disabled={!selectedMinutes}>
-          새로 시작하기
+          새로 앉기
         </Button>
       </div>
     );
@@ -112,31 +111,23 @@ export function HomeScreen() {
 
   return (
     <Frame footer={footer}>
-      <div className="flex items-center justify-end gap-1">
+      <div className="chrome flex items-center justify-end gap-1">
         <BellToggle preview />
-        <Link href="/history" className="press rounded-full px-3 py-2 text-[15px] font-semibold text-stone">
+        <Link href="/history" className="press rounded-full px-3 py-2 text-[14px] text-[var(--muted)]">
           기록
         </Link>
       </div>
-      <div className="mt-8">
+      <div className="mt-16">
         {summary && summary.streak >= 2 ? (
-          <p className="mb-4 inline-flex rounded-full bg-sand px-3 py-1.5 text-[13px] font-medium text-bark">
-            {summary.streak}일째 이어가고 있어요
-          </p>
+          <p className="mb-5 text-[13px] text-[var(--clay)]">{summary.streak}일째</p>
         ) : null}
         {summary && summary.streak === 1 ? (
-          <p className="mb-4 inline-flex rounded-full bg-sand px-3 py-1.5 text-[13px] font-medium text-bark">
-            오늘 여기 있었어요
-          </p>
+          <p className="mb-5 text-[13px] text-[var(--clay)]">오늘도</p>
         ) : null}
-        <h1 className="text-[32px] font-semibold leading-tight tracking-tight">지금, 여기에</h1>
-        <p className="mt-3 text-[16px] leading-6 text-stone">머무를 시간을 골라 주세요</p>
-        {auth.demo ? <p className="mt-2 text-[13px] text-pebble">데모 · 이 기기에만 저장돼요</p> : null}
+        <h1 className="serif text-[40px] leading-tight">오늘의 숨</h1>
+        {auth.demo ? <p className="mt-3 text-[13px] text-[var(--faint)]">데모 · 이 기기에만</p> : null}
       </div>
-      <div className="mt-8 flex justify-center">
-        <Monk mood="idle" className="w-[104px]" />
-      </div>
-      <div className="mt-8 pb-4">
+      <div className="mt-auto pb-2">
         <DurationPicker
           mode={mode}
           preset={preset}

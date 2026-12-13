@@ -14,7 +14,7 @@ export function BellToggle({ preview = false }: { preview?: boolean }) {
       type="button"
       aria-pressed={muted}
       aria-label={muted ? "종소리 켜기" : "종소리 끄기"}
-      className="press grid h-11 w-11 place-items-center rounded-full text-ink"
+      className="press grid h-11 w-11 place-items-center rounded-full text-[var(--ink)]"
       onClick={() => {
         const next = !muted;
         writeMuted(next);

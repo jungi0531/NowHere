@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { BellToggle } from "@/components/bell-toggle";
-import { Monk } from "@/components/monk";
+import { Mark } from "@/components/mark";
 import { Splash } from "@/components/splash";
 import { Button, Frame, Sheet } from "@/components/ui";
 import {
@@ -47,6 +47,7 @@ export function TimerScreen() {
   const running = Boolean(matched && timer?.status === "running");
   const now = useNow(running);
   const [confirm, setConfirm] = useState(false);
+  const [quiet, setQuiet] = useState(false);
   const pausedForSheet = useRef(false);
 
   useEffect(() => {
@@ -82,6 +83,12 @@ export function TimerScreen() {
     };
   }, [running]);
 
+  useEffect(() => {
+    if (!running || confirm) return;
+    const id = window.setTimeout(() => setQuiet(true), 2600);
+    return () => window.clearTimeout(id);
+  }, [running, confirm, quiet]);
+
   const clockNow = timer?.pausedAt ?? now;
   const remaining =
     matched && timer
@@ -107,12 +114,14 @@ export function TimerScreen() {
 
   function pause() {
     if (!timer || timer.status !== "running") return;
+    setQuiet(false);
     writeTimer({ ...timer, status: "paused", pausedAt: Date.now() });
   }
 
   function resume() {
     if (!timer || timer.status !== "paused" || timer.pausedAt == null) return;
     unlockBell();
+    setQuiet(false);
     writeTimer({
       ...timer,
       status: "running",
@@ -123,6 +132,7 @@ export function TimerScreen() {
 
   function askStop() {
     if (!timer || timer.status === "done") return;
+    setQuiet(false);
     if (timer.status === "running") {
       pausedForSheet.current = true;
       writeTimer({ ...timer, status: "paused", pausedAt: Date.now() });
@@ -190,28 +200,25 @@ export function TimerScreen() {
     timer != null &&
     Math.round(activeElapsedMs(timer, elapsedAnchor) / 1000) < SHORT_SESSION_SECONDS;
   const progress = plannedSeconds === 0 ? 0 : 1 - remaining / (plannedSeconds * 1000);
+  const hidden = status === "running" && quiet && !confirm;
 
   if (status === "ready") {
     return (
-      <Frame
-        footer={
-          <Button onClick={startHere}>시작하기</Button>
-        }
-      >
+      <Frame footer={<Button onClick={startHere}>앉기</Button>}>
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <Monk mood="idle" className="w-[120px]" />
-          <h1 className="mt-8 text-[28px] font-semibold tracking-tight">{minutes}분 앉아 볼까요</h1>
-          <p className="mt-3 text-[15px] text-stone">시작하면 이 화면에서 시간이 흘러요</p>
+          <p className="num text-[88px] leading-none">{minutes}</p>
+          <p className="mt-4 text-[15px] text-[var(--muted)]">한 번의 숨</p>
         </div>
       </Frame>
     );
   }
 
-  const caption = status === "done" ? "잘 머무셨어요" : status === "paused" ? "쉬어 가는 중" : "남음";
-  const detail = status === "done" ? `${minutes}분을 채웠어요` : `${minutes}분 중`;
+  const caption = status === "done" ? "여기까지" : status === "paused" ? "잠시" : "";
+  const detail = status === "done" ? `${minutes}분, 여기 있었어요` : status === "paused" ? `${minutes}분 중` : "";
 
   return (
     <Frame
+      quiet={hidden}
       footer={
         status === "done" ? (
           <div>
@@ -231,51 +238,53 @@ export function TimerScreen() {
         ) : (
           <div>
             {status === "paused" ? (
-              <Button onClick={resume}>이어하기</Button>
+              <Button onClick={resume}>이어가기</Button>
             ) : (
-              <Button onClick={pause}>일시정지</Button>
+              <Button onClick={pause}>잠시</Button>
             )}
             <Button variant="ghost" onClick={askStop}>
-              종료
+              일어나기
             </Button>
           </div>
         )
       }
     >
-      <div className="flex items-center justify-between">
-        <p className="text-[15px] font-semibold text-pebble">지금여기</p>
+      <div className={`flex items-center justify-between ${hidden ? "chrome is-quiet" : "chrome"}`}>
+        <p className="serif text-[15px] text-[var(--muted)]">지금여기</p>
         <BellToggle />
       </div>
       <div
         className="flex flex-1 flex-col items-center justify-center"
-        onPointerDown={() => unlockBell()}
+        onPointerDown={(event) => {
+          unlockBell();
+          if (status !== "running") return;
+          const target = event.target;
+          if (target instanceof Element && target.closest("button, a")) return;
+          setQuiet((value) => !value);
+        }}
       >
-        <div className={status === "running" || status === "paused" ? "breathe w-[88px]" : "w-[88px]"}>
-          <Monk mood={status === "done" ? "done" : "meditating"} className="w-full" />
+        <div className="relative grid place-items-center">
+          <div className={status === "running" ? "orb" : "orb is-still"} aria-hidden />
+          <Arc progress={status === "done" ? 1 : progress} />
+          <div className="absolute flex flex-col items-center">
+            <Mark mood={status === "done" ? "done" : "meditating"} className="mb-3 w-9" />
+            <p className={`num text-[64px] leading-none ${status === "paused" ? "text-[var(--muted)]" : ""}`} aria-hidden>
+              {formatClock(remaining)}
+            </p>
+          </div>
         </div>
-        <div className="relative mt-6 grid w-[min(62vw,220px)] place-items-center">
-          <Ring progress={status === "done" ? 1 : progress} paused={status === "paused"} />
-          <p
-            className={`absolute text-[clamp(44px,12vw,56px)] font-medium tabular-nums tracking-tight ${
-              status === "paused" ? "text-pebble" : "text-ink"
-            }`}
-            aria-hidden
-          >
-            {formatClock(remaining)}
-          </p>
-        </div>
-        <p className="mt-6 text-[18px] font-semibold">{caption}</p>
-        <p className="mt-1 text-[14px] text-stone">{detail}</p>
+        {caption ? <p className="serif mt-8 text-[22px]">{caption}</p> : <div className="mt-8 h-8" />}
+        <p className="mt-2 h-5 text-[14px] text-[var(--muted)]">{detail}</p>
         <p className="sr-only" aria-live="polite">
           {live}
         </p>
       </div>
       <Sheet
         open={confirm}
-        title={short ? "아직 10초가 되지 않았어요" : "여기서 마칠까요?"}
-        description={short ? "지금 나가면 기록에 남지 않아요." : "머문 시간은 한 줄과 함께 남아요."}
-        primaryLabel="계속 머물기"
-        secondaryLabel={short ? "나가기" : "마치기"}
+        title={short ? "숨이 너무 짧아요" : "여기서 일어날까요?"}
+        description={short ? "10초가 지나야 기록에 남아요." : "앉은 시간은 한 줄과 함께 남아요."}
+        primaryLabel="조금 더"
+        secondaryLabel={short ? "나가기" : "일어나기"}
         onPrimary={keepGoing}
         onSecondary={finishEarly}
       />
@@ -283,24 +292,23 @@ export function TimerScreen() {
   );
 }
 
-function Ring({ progress, paused }: { progress: number; paused: boolean }) {
+function Arc({ progress }: { progress: number }) {
   const amount = Math.min(1, Math.max(0, progress)) * 100;
   return (
-    <svg viewBox="0 0 100 100" className="h-auto w-full -rotate-90" aria-hidden>
-      <circle cx="50" cy="50" r="44" fill="none" stroke="#e6eee8" strokeWidth="5" />
+    <svg viewBox="0 0 100 100" className="pointer-events-none absolute h-full w-full -rotate-90" aria-hidden>
+      <circle cx="50" cy="50" r="47" fill="none" stroke="var(--line)" strokeWidth="0.6" />
       <circle
         cx="50"
         cy="50"
-        r="44"
+        r="47"
         fill="none"
-        stroke={paused ? "#6b4e38" : "#2f5d45"}
-        strokeWidth="5"
+        stroke="var(--sage)"
+        strokeWidth="1.15"
         strokeLinecap="round"
         strokeDasharray="100"
         strokeDashoffset={100 - amount}
         pathLength={100}
-        opacity={amount < 1.2 ? 0 : 1}
-        className="transition-[stroke-dashoffset] duration-200 ease-linear"
+        opacity={amount < 0.4 ? 0 : 1}
       />
     </svg>
   );

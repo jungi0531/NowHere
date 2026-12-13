@@ -4,14 +4,14 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "지금여기",
     short_name: "지금여기",
-    description: "안내 없이, 스스로 머무는 시간",
+    description: "숨 한 번, 지금 여기",
     id: "/",
     start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#ffffff",
-    theme_color: "#ffffff",
+    background_color: "#f4efe6",
+    theme_color: "#f4efe6",
     lang: "ko",
     categories: ["health", "lifestyle"],
     icons: [

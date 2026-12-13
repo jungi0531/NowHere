@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Monk } from "@/components/monk";
+import { Mark } from "@/components/mark";
 import { GoogleMark } from "@/components/icons";
 import { Splash } from "@/components/splash";
 import { Button, Frame } from "@/components/ui";
@@ -16,7 +16,7 @@ export function WelcomeScreen() {
   const params = useSearchParams();
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState<string | null>(
-    params.get("error") === "auth" ? "로그인하지 못했어요. 잠시 후 다시 시도해 주세요." : null,
+    params.get("error") === "auth" ? "들어오지 못했어요. 잠시 후 다시 시도해 주세요." : null,
   );
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export function WelcomeScreen() {
       authActions.enterDemo();
       router.push("/home");
     } catch {
-      setMessage("이 브라우저에는 기록을 저장할 수 없어요.");
+      setMessage("이 브라우저에는 기록을 남길 수 없어요.");
     }
   }
 
@@ -49,30 +49,26 @@ export function WelcomeScreen() {
       footer={
         <div>
           {auth.demo ? (
-            <Button variant="ink" onClick={continueDemo}>
-              데모로 둘러보기
-            </Button>
+            <Button onClick={continueDemo}>조용히 둘러보기</Button>
           ) : (
-            <Button variant="ink" onClick={() => void continueWithGoogle()} disabled={pending}>
+            <Button onClick={() => void continueWithGoogle()} disabled={pending}>
               <span className="inline-flex items-center justify-center gap-2">
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-white">
-                  <GoogleMark />
-                </span>
-                Google로 시작하기
+                <GoogleMark />
+                Google로 들어오기
               </span>
             </Button>
           )}
-          <p className="mt-3 text-center text-[12px] leading-5 text-pebble">
-            {auth.demo ? "지금은 이 브라우저에만 저장돼요." : "기록은 나에게만 보여요."}
+          <p className="mt-4 text-center text-[12px] leading-5 text-[var(--muted)]">
+            {auth.demo ? "이 기기에만 잠시 남아요." : "기록은 나에게만 남아요."}
           </p>
-          {message ? <p className="mt-2 text-center text-[13px] leading-5 text-bark">{message}</p> : null}
+          {message ? <p className="mt-2 text-center text-[13px] leading-5 text-[var(--clay)]">{message}</p> : null}
         </div>
       }
     >
-      <div className="flex flex-1 flex-col items-center justify-center pb-8 text-center">
-        <Monk mood="idle" className="w-[158px]" />
-        <h1 className="mt-8 text-[36px] font-semibold tracking-tight">지금여기</h1>
-        <p className="mt-3 text-[16px] leading-6 text-stone">안내 없이, 스스로 머무는 시간</p>
+      <div className="flex flex-1 flex-col items-center justify-center pb-16 text-center">
+        <Mark className="w-16" />
+        <h1 className="serif mt-10 text-[40px]">지금여기</h1>
+        <p className="mt-4 text-[16px] leading-7 text-[var(--muted)]">숨 한 번, 지금 여기</p>
       </div>
     </Frame>
   );
