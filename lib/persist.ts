@@ -2,6 +2,7 @@ import type { PendingRecord, TimerPersist } from "@/lib/types";
 
 const TIMER_KEY = "nowhere.timer";
 const PENDING_KEY = "nowhere.pending";
+const OWNER_KEY = "nowhere.owner";
 const MUTE_KEY = "nowhere.mute";
 const DEMO_USER_KEY = "nowhere.demo.user";
 const DEMO_EVENT = "nowhere-demo";
@@ -122,6 +123,37 @@ export function getPendingSnapshot(): PendingRecord | null {
 
 export function getPendingServerSnapshot(): PendingRecord | null {
   return null;
+}
+
+let boundOwner: string | null | undefined;
+
+/** Drop this tab's timer and unsaved line when the signed-in person changes. */
+export function adoptSessionOwner(userId: string | null) {
+  if (typeof window === "undefined") return;
+  let stored: string | null = null;
+  try {
+    stored = sessionStorage.getItem(OWNER_KEY);
+  } catch {
+    stored = null;
+  }
+
+  const first = boundOwner === undefined;
+  const changed = !first && boundOwner !== userId;
+  const foreign = Boolean(userId && stored && stored !== userId);
+  const signedOut = changed && Boolean(boundOwner) && userId === null;
+
+  if (foreign || signedOut) {
+    writeTimer(null);
+    writePending(null);
+  }
+
+  try {
+    if (userId) sessionStorage.setItem(OWNER_KEY, userId);
+    else if (changed) sessionStorage.removeItem(OWNER_KEY);
+  } catch {
+    // Storage can be blocked. The in-memory owner still tracks this tab.
+  }
+  boundOwner = userId;
 }
 
 export function writePending(pending: PendingRecord | null) {

@@ -216,7 +216,6 @@ export function TimerScreen() {
   }
 
   const caption = status === "done" ? "여기까지" : status === "paused" ? "잠시" : "";
-  const detail = status === "done" ? `${minutes}분, 여기 있었어요` : status === "paused" ? `${minutes}분 중` : "";
 
   return (
     <Frame
@@ -265,27 +264,18 @@ export function TimerScreen() {
           setQuiet((value) => !value);
         }}
       >
-        <div className="pt-[10vh]">
-          {status === "done" ? <Mark mood="done" className="mb-6 w-7" /> : null}
+        <div className="pt-[18vh]">
+          {status === "done" ? <Mark className="mb-8 w-5" /> : null}
           <p
             className={`num text-[64px] leading-none ${status === "running" ? "sitting" : ""} ${status === "paused" ? "text-[var(--muted)]" : ""}`}
             aria-hidden
           >
             {formatClock(remaining)}
           </p>
-          <div className="mt-6 flex items-baseline justify-between">
-            <p className="text-[13px] leading-6 text-[var(--muted)]">{caption || "남음"}</p>
-            <p className="text-[13px] leading-6 text-[var(--clay)]">{detail || `${minutes}분`}</p>
-          </div>
-          <Rule progress={status === "done" ? 1 : progress} />
-        </div>
-        <div className="mt-auto pb-6">
-          <MetaLine />
-          {status === "running" ? (
-            <p className={`mt-3 text-[13px] leading-6 text-[var(--faint)] ${hidden ? "chrome is-quiet" : "chrome"}`}>
-              화면을 누르면 다시 보여요
-            </p>
+          {status === "done" || status === "paused" ? (
+            <p className="mt-4 text-[13px] leading-6 text-[var(--muted)]">{caption}</p>
           ) : null}
+          <Rule progress={status === "done" ? 1 : progress} />
         </div>
         <p className="sr-only" aria-live="polite">
           {live}
@@ -307,8 +297,8 @@ export function TimerScreen() {
 function Rule({ progress }: { progress: number }) {
   const amount = Math.min(100, Math.max(0, progress * 100));
   return (
-    <div className="mt-4 h-0.5 w-full bg-[var(--line)]" aria-hidden>
-      <div className="h-0.5 bg-[var(--sage)]" style={{ width: `${amount}%` }} />
+    <div className="mt-6 h-px w-full bg-[var(--line)]" aria-hidden>
+      <div className="h-px bg-[var(--sage)]" style={{ width: `${amount}%` }} />
     </div>
   );
 }

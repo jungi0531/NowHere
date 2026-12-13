@@ -70,9 +70,9 @@ export function HistoryScreen() {
 
       {cache.status === "idle" || cache.status === "loading" ? (
         <div className="mt-16 animate-pulse" aria-hidden>
-          <div className="h-4 w-24 bg-[var(--line)]" />
-          <div className="mt-10 h-16 rounded-2xl bg-[var(--line)]" />
-          <div className="mt-4 h-16 rounded-2xl bg-[var(--line)]" />
+          <div className="h-px w-24 bg-[var(--line)]" />
+          <div className="mt-10 h-px w-full bg-[var(--line)]" />
+          <div className="mt-8 h-px w-full bg-[var(--line)]" />
         </div>
       ) : null}
 

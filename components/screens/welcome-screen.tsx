@@ -2,7 +2,6 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Mark } from "@/components/mark";
 import { MetaLine } from "@/components/meta-line";
 import { GoogleMark } from "@/components/icons";
 import { Splash } from "@/components/splash";
@@ -68,8 +67,7 @@ export function WelcomeScreen() {
     >
       <div className="pt-16">
         <MetaLine />
-        <Mark className="mt-16 w-8" />
-        <h1 className="serif mt-6 text-[32px] leading-[1.45]">지금여기</h1>
+        <h1 className="serif mt-16 text-[32px] leading-[1.45]">지금여기</h1>
         <p className="mt-3 max-w-[16rem] text-[15px] leading-[1.7] text-[var(--muted)]">숨 한 번, 지금 여기</p>
       </div>
     </Frame>

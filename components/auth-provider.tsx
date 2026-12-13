@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { isDemoMode } from "@/lib/config";
 import {
+  adoptSessionOwner,
   enterDemo,
   getDemoUserServerSnapshot,
   leaveDemo,
@@ -107,7 +108,9 @@ export function AuthBridge() {
   }, [demo]);
 
   useEffect(() => {
-    if (!auth.ready || !auth.userId) {
+    if (!auth.ready) return;
+    adoptSessionOwner(auth.userId);
+    if (!auth.userId) {
       clearSessionCache();
       return;
     }
