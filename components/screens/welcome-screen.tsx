@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Mark } from "@/components/mark";
+import { MetaLine } from "@/components/meta-line";
 import { GoogleMark } from "@/components/icons";
 import { Splash } from "@/components/splash";
 import { Button, Frame } from "@/components/ui";
@@ -65,10 +66,11 @@ export function WelcomeScreen() {
         </div>
       }
     >
-      <div className="flex flex-1 flex-col items-center justify-center pb-16 text-center">
-        <Mark className="w-16" />
-        <h1 className="serif mt-10 text-[40px]">지금여기</h1>
-        <p className="mt-4 text-[16px] leading-7 text-[var(--muted)]">숨 한 번, 지금 여기</p>
+      <div className="pt-16">
+        <MetaLine />
+        <Mark className="mt-16 w-8" />
+        <h1 className="serif mt-6 text-[40px] leading-tight">지금여기</h1>
+        <p className="mt-4 max-w-[16rem] text-[15px] leading-7 text-[var(--muted)]">숨 한 번, 지금 여기</p>
       </div>
     </Frame>
   );

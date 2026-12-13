@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { authActions, useAuth } from "@/components/auth-provider";
 import { Mark } from "@/components/mark";
+import { MetaLine } from "@/components/meta-line";
 import { Splash } from "@/components/splash";
 import { BackLink, Button, Frame, Sheet } from "@/components/ui";
 import { formatSessionLength, groupByLocalDay } from "@/lib/format";
@@ -70,23 +71,24 @@ export function HistoryScreen() {
 
       {cache.status === "idle" || cache.status === "loading" ? (
         <div className="mt-16 animate-pulse" aria-hidden>
-          <div className="h-8 w-24 rounded-full bg-[var(--line)]" />
+          <div className="h-4 w-24 bg-[var(--line)]" />
           <div className="mt-10 h-16 rounded-2xl bg-[var(--line)]" />
           <div className="mt-4 h-16 rounded-2xl bg-[var(--line)]" />
         </div>
       ) : null}
 
       {empty ? (
-        <div className="flex flex-1 flex-col items-center justify-center pb-16 text-center">
-          <Mark className="w-14" />
-          <h2 className="serif mt-8 text-[28px]">아직 비어 있어요</h2>
+        <div className="pt-16">
+          <Mark className="w-8" />
+          <h2 className="serif mt-6 text-[34px]">아직 비어 있어요</h2>
           <p className="mt-3 text-[15px] text-[var(--muted)]">첫 숨을 골라 볼까요</p>
         </div>
       ) : null}
 
       {summary && !empty ? (
-        <div className="mt-12">
-          <p className="num text-[42px] leading-none">
+        <div className="mt-10">
+          <MetaLine />
+          <p className="num mt-6 text-[40px] leading-none">
             {summary.streak}
             <span className="ml-1 text-[16px] text-[var(--muted)]">일</span>
           </p>

@@ -92,40 +92,38 @@ export function RecordScreen() {
       <div className="flex items-center">
         <BackLink href={backHref} />
       </div>
-      <h1 className="serif mt-8 text-[34px]">한 줄</h1>
+      <h1 className="serif mt-10 text-[34px]">한 줄</h1>
+      <p className="mt-3 text-[13px] text-[var(--muted)]">{length}, 여기 있었어요</p>
       <form
-        className="mt-8"
+        className="mt-10"
         onSubmit={(event) => {
           event.preventDefault();
           void save(false);
         }}
       >
-        <div className="journal rounded-[28px] px-6 py-8">
-          <p className="text-[13px] text-[var(--muted)]">{length}, 여기 있었어요</p>
-          <label htmlFor="note" className="sr-only">
-            오늘 마음에 남은 것
-          </label>
-          <input
-            id="note"
-            value={note}
-            maxLength={NOTE_MAX}
-            enterKeyHint="done"
-            autoComplete="off"
-            placeholder="오늘 고마웠던 것"
-            onChange={(event) => {
-              const next = event.target.value.slice(0, NOTE_MAX);
-              setError(null);
-              setDraft(next);
-              writePending({ ...pending, noteDraft: next });
-            }}
-            className="serif mt-6 w-full bg-transparent text-[24px] leading-9 text-[var(--ink)] outline-none placeholder:text-[var(--faint)]"
-          />
-          <div className="mt-6 flex items-center justify-between text-[12px] text-[var(--faint)]">
-            <span>{error ?? ""}</span>
-            <span>
-              {note.length}/{NOTE_MAX}
-            </span>
-          </div>
+        <label htmlFor="note" className="text-[12px] text-[var(--muted)]">
+          오늘 마음에 남은 것
+        </label>
+        <input
+          id="note"
+          value={note}
+          maxLength={NOTE_MAX}
+          enterKeyHint="done"
+          autoComplete="off"
+          placeholder="오늘 고마웠던 것"
+          onChange={(event) => {
+            const next = event.target.value.slice(0, NOTE_MAX);
+            setError(null);
+            setDraft(next);
+            writePending({ ...pending, noteDraft: next });
+          }}
+          className="serif mt-4 w-full border-y border-[var(--line)] bg-transparent py-6 text-[24px] leading-9 text-[var(--ink)] outline-none placeholder:text-[var(--faint)]"
+        />
+        <div className="mt-3 flex items-center justify-between text-[12px] text-[var(--faint)]">
+          <span>{error ?? ""}</span>
+          <span className="num">
+            {note.length}/{NOTE_MAX}
+          </span>
         </div>
       </form>
     </Frame>

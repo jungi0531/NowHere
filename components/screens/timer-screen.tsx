@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { BellToggle } from "@/components/bell-toggle";
-import { Mark } from "@/components/mark";
+import { MetaLine } from "@/components/meta-line";
 import { Splash } from "@/components/splash";
 import { Button, Frame, Sheet } from "@/components/ui";
 import {
@@ -205,9 +205,10 @@ export function TimerScreen() {
   if (status === "ready") {
     return (
       <Frame footer={<Button onClick={startHere}>앉기</Button>}>
-        <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <p className="num text-[88px] leading-none">{minutes}</p>
-          <p className="mt-4 text-[15px] text-[var(--muted)]">한 번의 숨</p>
+        <div className="pt-16">
+          <MetaLine />
+          <p className="num mt-10 text-[72px] leading-none">{minutes}</p>
+          <p className="mt-4 text-[13px] text-[var(--muted)]">분</p>
         </div>
       </Frame>
     );
@@ -250,11 +251,11 @@ export function TimerScreen() {
       }
     >
       <div className={`flex items-center justify-between ${hidden ? "chrome is-quiet" : "chrome"}`}>
-        <p className="serif text-[15px] text-[var(--muted)]">지금여기</p>
+        <MetaLine />
         <BellToggle />
       </div>
       <div
-        className="flex flex-1 flex-col items-center justify-center"
+        className="flex flex-1 flex-col pt-16"
         onPointerDown={(event) => {
           unlockBell();
           if (status !== "running") return;
@@ -263,18 +264,14 @@ export function TimerScreen() {
           setQuiet((value) => !value);
         }}
       >
-        <div className="relative grid place-items-center">
-          <div className={status === "running" ? "orb" : "orb is-still"} aria-hidden />
-          <Arc progress={status === "done" ? 1 : progress} />
-          <div className="absolute flex flex-col items-center">
-            <Mark mood={status === "done" ? "done" : "meditating"} className="mb-3 w-9" />
-            <p className={`num text-[64px] leading-none ${status === "paused" ? "text-[var(--muted)]" : ""}`} aria-hidden>
-              {formatClock(remaining)}
-            </p>
-          </div>
+        <p className={`num text-[72px] leading-none ${status === "paused" ? "text-[var(--muted)]" : ""}`} aria-hidden>
+          {formatClock(remaining)}
+        </p>
+        <div className="mt-8 flex items-baseline justify-between">
+          <p className="text-[13px] text-[var(--muted)]">{caption || "남음"}</p>
+          <p className="text-[13px] text-[var(--muted)]">{detail || `${minutes}분`}</p>
         </div>
-        {caption ? <p className="serif mt-8 text-[22px]">{caption}</p> : <div className="mt-8 h-8" />}
-        <p className="mt-2 h-5 text-[14px] text-[var(--muted)]">{detail}</p>
+        <Rule progress={status === "done" ? 1 : progress} />
         <p className="sr-only" aria-live="polite">
           {live}
         </p>
@@ -292,24 +289,11 @@ export function TimerScreen() {
   );
 }
 
-function Arc({ progress }: { progress: number }) {
-  const amount = Math.min(1, Math.max(0, progress)) * 100;
+function Rule({ progress }: { progress: number }) {
+  const amount = Math.min(100, Math.max(0, progress * 100));
   return (
-    <svg viewBox="0 0 100 100" className="pointer-events-none absolute h-full w-full -rotate-90" aria-hidden>
-      <circle cx="50" cy="50" r="47" fill="none" stroke="var(--line)" strokeWidth="0.6" />
-      <circle
-        cx="50"
-        cy="50"
-        r="47"
-        fill="none"
-        stroke="var(--sage)"
-        strokeWidth="1.15"
-        strokeLinecap="round"
-        strokeDasharray="100"
-        strokeDashoffset={100 - amount}
-        pathLength={100}
-        opacity={amount < 0.4 ? 0 : 1}
-      />
-    </svg>
+    <div className="mt-4 h-px w-full bg-[var(--line)]" aria-hidden>
+      <div className="h-px bg-[var(--ink)]" style={{ width: `${amount}%` }} />
+    </div>
   );
 }

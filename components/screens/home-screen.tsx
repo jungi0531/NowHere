@@ -7,6 +7,7 @@ import { useSyncExternalStore } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { BellToggle } from "@/components/bell-toggle";
 import { DurationPicker } from "@/components/duration-picker";
+import { MetaLine } from "@/components/meta-line";
 import { Splash } from "@/components/splash";
 import { Button, Frame } from "@/components/ui";
 import { setBellHint, unlockBell } from "@/lib/bell";
@@ -117,17 +118,15 @@ export function HomeScreen() {
           기록
         </Link>
       </div>
-      <div className="mt-16">
-        {summary && summary.streak >= 2 ? (
-          <p className="mb-5 text-[13px] text-[var(--clay)]">{summary.streak}일째</p>
-        ) : null}
-        {summary && summary.streak === 1 ? (
-          <p className="mb-5 text-[13px] text-[var(--clay)]">오늘도</p>
-        ) : null}
-        <h1 className="serif text-[40px] leading-tight">오늘의 숨</h1>
-        {auth.demo ? <p className="mt-3 text-[13px] text-[var(--faint)]">데모 · 이 기기에만</p> : null}
+      <div className="mt-10">
+        <MetaLine />
+        <h1 className="serif mt-6 text-[34px] leading-tight">오늘의 숨</h1>
+        <p className="mt-2 min-h-5 text-[13px] text-[var(--muted)]">
+          {summary && summary.streak >= 2 ? `${summary.streak}일째` : summary?.streak === 1 ? "오늘도" : ""}
+          {auth.demo ? `${summary && summary.streak > 0 ? " · " : ""}이 기기에만` : ""}
+        </p>
       </div>
-      <div className="mt-auto pb-2">
+      <div className="mt-10 pb-4">
         <DurationPicker
           mode={mode}
           preset={preset}

@@ -34,8 +34,8 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 export function Button({ variant = "primary", className = "", onClick, children, ...props }: ButtonProps) {
   const look =
     variant === "ghost"
-      ? "h-12 bg-transparent font-medium text-[var(--muted)]"
-      : "h-14 bg-[var(--cta)] text-[var(--cta-ink)] shadow-[var(--shadow)] disabled:opacity-40";
+      ? "h-11 bg-transparent text-[14px] text-[var(--muted)]"
+      : "h-14 border-t border-[var(--ink)] bg-transparent text-left text-[22px] text-[var(--ink)] disabled:opacity-35";
 
   return (
     <button
@@ -45,7 +45,7 @@ export function Button({ variant = "primary", className = "", onClick, children,
         if (!props.disabled) tickle();
         onClick?.(event);
       }}
-      className={`press w-full rounded-full text-[16px] disabled:pointer-events-none ${look} ${className}`}
+      className={`press w-full rounded-none disabled:pointer-events-none ${variant === "primary" ? "serif" : ""} ${look} ${className}`}
     >
       {children}
     </button>
@@ -119,9 +119,9 @@ export function Sheet({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         ref={panelRef}
-        className="sheet-up relative w-full max-w-[480px] rounded-t-[28px] bg-[var(--card)] px-7 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+        className="sheet-up relative w-full max-w-[480px] rounded-none border-t border-[var(--line)] bg-[var(--paper)] px-7 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
       >
-        <div className="mx-auto mb-6 h-px w-10 bg-[var(--line)]" />
+        <div className="mb-6 h-px w-8 bg-[var(--ink)]" />
         <h2 id={titleId} className="serif text-[26px]">
           {title}
         </h2>
