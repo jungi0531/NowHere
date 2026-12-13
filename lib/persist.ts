@@ -4,6 +4,8 @@ const TIMER_KEY = "nowhere.timer";
 const PENDING_KEY = "nowhere.pending";
 const OWNER_KEY = "nowhere.owner";
 const MUTE_KEY = "nowhere.mute";
+const SOUND_KEY = "nowhere.sound";
+const SOUND_EVENT = "nowhere-sound";
 const DEMO_USER_KEY = "nowhere.demo.user";
 const DEMO_EVENT = "nowhere-demo";
 const MUTE_EVENT = "nowhere-mute";
@@ -202,6 +204,46 @@ export function writeMuted(muted: boolean) {
     // The toggle still updates this tab if storage is blocked.
   }
   window.dispatchEvent(new Event(MUTE_EVENT));
+}
+
+export type SoundMode = "silent" | "end" | "session";
+
+export function readSoundMode(): SoundMode {
+  if (typeof window === "undefined") return "end";
+  try {
+    const stored = localStorage.getItem(SOUND_KEY);
+    if (stored === "silent" || stored === "end" || stored === "session") return stored;
+    if (localStorage.getItem(MUTE_KEY) === "1") return "silent";
+  } catch {
+    return "end";
+  }
+  return "end";
+}
+
+export function getSoundSnapshot(): SoundMode {
+  return readSoundMode();
+}
+
+export function getSoundServerSnapshot(): SoundMode {
+  return "end";
+}
+
+export function writeSoundMode(mode: SoundMode) {
+  try {
+    localStorage.setItem(SOUND_KEY, mode);
+  } catch {
+    // The choice still applies in this tab when storage is blocked.
+  }
+  window.dispatchEvent(new Event(SOUND_EVENT));
+}
+
+export function subscribeSound(listener: () => void) {
+  window.addEventListener(SOUND_EVENT, listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    window.removeEventListener(SOUND_EVENT, listener);
+    window.removeEventListener("storage", listener);
+  };
 }
 
 export function subscribeDemoUser(listener: () => void) {

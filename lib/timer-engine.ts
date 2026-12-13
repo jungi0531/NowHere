@@ -1,6 +1,6 @@
-import { playBell, setBellHint } from "@/lib/bell";
+import { ensureSessionSound, playStrike, setBellHint, stopSessionSound } from "@/lib/bell";
 import { getNowSnapshot, subscribeNow } from "@/lib/clock";
-import { getMuteSnapshot, getPendingSnapshot, getTimerSnapshot, writePending, writeTimer } from "@/lib/persist";
+import { getPendingSnapshot, getTimerSnapshot, readSoundMode, writePending, writeTimer } from "@/lib/persist";
 import { remainingMs } from "@/lib/time";
 import type { TimerPersist } from "@/lib/types";
 
@@ -31,7 +31,8 @@ function finishNaturally(timer: TimerPersist, now: number) {
       noteDraft: "",
     });
   }
-  if (!getMuteSnapshot() && !playBell()) {
+  stopSessionSound();
+  if (readSoundMode() !== "silent" && !playStrike()) {
     setBellHint("replay");
   }
 }
@@ -46,9 +47,11 @@ function tick() {
   if (finishing) return;
   const timer = getTimerSnapshot();
   if (!timer || timer.status !== "running") {
+    if (timer?.status !== "done") stopSessionSound();
     disarm();
     return;
   }
+  ensureSessionSound();
   const now = getNowSnapshot();
   if (now <= 0 || remainingMs(timer, now) > 0) return;
   finishing = true;
@@ -60,9 +63,11 @@ function tick() {
 export function armTimer() {
   const timer = getTimerSnapshot();
   if (!timer || timer.status !== "running") {
+    if (timer?.status !== "done") stopSessionSound();
     if (armed) disarm();
     return;
   }
+  ensureSessionSound();
   if (armed) return;
   armed = true;
   stopClock = subscribeNow(() => tick());

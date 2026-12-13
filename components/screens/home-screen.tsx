@@ -10,7 +10,7 @@ import { MetaLine } from "@/components/meta-line";
 import { SettingsButton } from "@/components/settings-sheet";
 import { Splash } from "@/components/splash";
 import { Button, Frame } from "@/components/ui";
-import { setBellHint, unlockBell } from "@/lib/bell";
+import { beginSessionSound, setBellHint, unlockBell } from "@/lib/bell";
 import { useNow } from "@/lib/clock";
 import {
   DEFAULT_CUSTOM_MINUTES,
@@ -120,6 +120,7 @@ function HomeDock({
 
   function begin(minutes: number) {
     unlockBell();
+    beginSessionSound();
     setBellHint("idle");
     writeTimer({
       plannedSeconds: minutes * 60,

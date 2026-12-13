@@ -3,9 +3,15 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useAuth } from "@/components/auth-provider";
-import { playBell, unlockBell } from "@/lib/bell";
+import { playPulse, playStrike, syncSessionSound, unlockBell } from "@/lib/bell";
 import { tickle } from "@/lib/haptics";
-import { getMuteServerSnapshot, getMuteSnapshot, subscribeMute, writeMuted } from "@/lib/persist";
+import {
+  getSoundServerSnapshot,
+  getSoundSnapshot,
+  subscribeSound,
+  writeSoundMode,
+  type SoundMode,
+} from "@/lib/persist";
 import {
   getThemeServerSnapshot,
   getThemeSnapshot,
@@ -18,6 +24,12 @@ const THEMES: { id: ThemeChoice; label: string }[] = [
   { id: "system", label: "시스템" },
   { id: "light", label: "밝게" },
   { id: "dark", label: "어둡게" },
+];
+
+const SOUNDS: { id: SoundMode; label: string }[] = [
+  { id: "silent", label: "조용히" },
+  { id: "end", label: "끝날 때 한 번" },
+  { id: "session", label: "명상 내내" },
 ];
 
 export function SettingsButton() {
@@ -41,7 +53,7 @@ function SettingsSheet({ open, onClose }: { open: boolean; onClose: () => void }
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const auth = useAuth();
-  const muted = useSyncExternalStore(subscribeMute, getMuteSnapshot, getMuteServerSnapshot);
+  const sound = useSyncExternalStore(subscribeSound, getSoundSnapshot, getSoundServerSnapshot);
   const choice = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
   const onCloseRef = useRef(onClose);
 
@@ -86,33 +98,40 @@ function SettingsSheet({ open, onClose }: { open: boolean; onClose: () => void }
           </button>
         </div>
 
-        <div className="border-t border-[var(--line)]">
-          <button
-            type="button"
-            aria-pressed={!muted}
-            className="press flex h-14 w-full items-baseline justify-between border-b border-[var(--line)]"
-            onClick={() => {
-              writeMuted(!muted);
-              tickle();
-            }}
-          >
-            <span className="text-[15px]">종소리</span>
-            <span className="text-[13px] text-[var(--muted)]">{muted ? "꺼짐" : "켜짐"}</span>
-          </button>
-        </div>
-        <div className="mt-3 flex items-center justify-between">
-          <p className="text-[12px] leading-5 text-[var(--faint)]">끝날 때 한 번 울려요</p>
-          <button
-            type="button"
-            className="press h-11 px-2 text-[13px] text-[var(--muted)]"
-            onClick={() => {
-              unlockBell();
-              playBell();
-              tickle();
-            }}
-          >
-            들어보기
-          </button>
+        <p className="text-[12px] text-[var(--faint)]">소리</p>
+        <div role="radiogroup" aria-label="소리" className="mt-1 border-t border-[var(--line)]">
+          {SOUNDS.map((mode) => {
+            const selected = sound === mode.id;
+            return (
+              <div key={mode.id} className="flex items-center justify-between border-b border-[var(--line)]">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  className={`press h-14 flex-1 text-left text-[15px] ${selected ? "text-[var(--ink)]" : "text-[var(--faint)]"}`}
+                  onClick={() => {
+                    writeSoundMode(mode.id);
+                    syncSessionSound();
+                    tickle();
+                  }}
+                >
+                  {mode.label}
+                </button>
+                <button
+                  type="button"
+                  className="press h-11 px-2 text-[13px] text-[var(--muted)]"
+                  onClick={() => {
+                    unlockBell();
+                    if (mode.id === "end") playStrike();
+                    if (mode.id === "session") playPulse();
+                    tickle();
+                  }}
+                >
+                  들어보기
+                </button>
+              </div>
+            );
+          })}
         </div>
 
         <div className="mt-8">

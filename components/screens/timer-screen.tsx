@@ -11,8 +11,11 @@ import { Button, Frame, Sheet } from "@/components/ui";
 import {
   getBellHint,
   getBellHintServer,
-  playBell,
+  beginSessionSound,
+  ensureSessionSound,
+  playStrike,
   setBellHint,
+  stopSessionSound,
   subscribeBellHint,
   unlockBell,
 } from "@/lib/bell";
@@ -21,11 +24,11 @@ import { MAX_MINUTES, MIN_MINUTES, SHORT_SESSION_SECONDS } from "@/lib/constants
 import { formatClock } from "@/lib/format";
 import { useHydrated } from "@/lib/hydrate";
 import {
-  getMuteServerSnapshot,
-  getMuteSnapshot,
+  getSoundServerSnapshot,
+  getSoundSnapshot,
   getTimerServerSnapshot,
   getTimerSnapshot,
-  subscribeMute,
+  subscribeSound,
   subscribeTimer,
   writePending,
   writeTimer,
@@ -42,7 +45,7 @@ export function TimerScreen() {
   const hydrated = useHydrated();
   const router = useRouter();
   const timer = useSyncExternalStore(subscribeTimer, getTimerSnapshot, getTimerServerSnapshot);
-  const muted = useSyncExternalStore(subscribeMute, getMuteSnapshot, getMuteServerSnapshot);
+  const soundMode = useSyncExternalStore(subscribeSound, getSoundSnapshot, getSoundServerSnapshot);
   const bellHint = useSyncExternalStore(subscribeBellHint, getBellHint, getBellHintServer);
   const matched = Boolean(timer && timer.plannedSeconds === plannedSeconds);
   const running = Boolean(matched && timer?.status === "running");
@@ -116,6 +119,7 @@ export function TimerScreen() {
   function pause() {
     if (!timer || timer.status !== "running") return;
     setQuiet(false);
+    stopSessionSound();
     writeTimer({ ...timer, status: "paused", pausedAt: Date.now() });
   }
 
@@ -129,11 +133,13 @@ export function TimerScreen() {
       accumulatedPauseMs: timer.accumulatedPauseMs + (Date.now() - timer.pausedAt),
       pausedAt: null,
     });
+    ensureSessionSound();
   }
 
   function askStop() {
     if (!timer || timer.status === "done") return;
     setQuiet(false);
+    stopSessionSound();
     if (timer.status === "running") {
       pausedForSheet.current = true;
       writeTimer({ ...timer, status: "paused", pausedAt: Date.now() });
@@ -160,6 +166,7 @@ export function TimerScreen() {
 
   function finishEarly() {
     const current = getTimerSnapshot();
+    stopSessionSound();
     setConfirm(false);
     if (!current) return;
     const elapsed = activeElapsedMs(current, current.pausedAt ?? Date.now());
@@ -183,6 +190,7 @@ export function TimerScreen() {
 
   function startHere() {
     unlockBell();
+    beginSessionSound();
     setBellHint("idle");
     writeTimer({
       plannedSeconds,
@@ -206,10 +214,10 @@ export function TimerScreen() {
   if (status === "ready") {
     return (
       <Frame footer={<div className="lg:max-w-[40rem]"><Button onClick={startHere}>앉기</Button></div>}>
-        <div className="pt-16 lg:pt-[16vh]">
+        <div className="pt-[22vh] lg:pt-[28vh]">
           <MetaLine />
-          <p className="num mt-10 text-[72px] leading-none lg:text-[140px]">{minutes}</p>
-          <p className="mt-4 text-[13px] text-[var(--muted)]">분</p>
+          <p className="num mt-8 text-[40px] leading-none lg:text-[56px]">{minutes}</p>
+          <p className="mt-3 text-[13px] text-[var(--muted)]">분</p>
         </div>
       </Frame>
     );
@@ -224,12 +232,12 @@ export function TimerScreen() {
         status === "done" ? (
           <div className="lg:max-w-[40rem]">
             <Button onClick={() => router.push("/record")}>한 줄 남기기</Button>
-            {bellHint === "replay" && !muted ? (
+            {bellHint === "replay" && soundMode !== "silent" ? (
               <Button
                 variant="ghost"
                 onClick={() => {
                   unlockBell();
-                  if (playBell()) setBellHint("idle");
+                  if (playStrike()) setBellHint("idle");
                 }}
               >
                 종소리 듣기
@@ -264,18 +272,20 @@ export function TimerScreen() {
           setQuiet((value) => !value);
         }}
       >
-        <div className="pt-[18vh] lg:pt-[14vh]">
-          {status === "done" ? <Mark className="mb-8 w-5 lg:w-6" /> : null}
-          <p
-            className={`num text-[64px] leading-none lg:text-[120px] xl:text-[168px] ${status === "running" ? "sitting" : ""} ${status === "paused" ? "text-[var(--muted)]" : ""}`}
-            aria-hidden
-          >
-            {formatClock(remaining)}
-          </p>
-          {status === "done" || status === "paused" ? (
-            <p className="mt-4 text-[13px] leading-6 text-[var(--muted)]">{caption}</p>
-          ) : null}
-          <Rule progress={status === "done" ? 1 : progress} className="lg:max-w-[40rem]" />
+        <div className="pt-[22vh] lg:pt-[28vh]">
+          {status === "done" ? <Mark className="mb-6 w-5" /> : null}
+          <div className="w-fit">
+            <p
+              className={`num text-[40px] leading-none lg:text-[56px] ${status === "running" ? "sitting" : ""} ${status === "paused" ? "text-[var(--muted)]" : ""}`}
+              aria-hidden
+            >
+              {formatClock(remaining)}
+            </p>
+            {status === "done" || status === "paused" ? (
+              <p className="mt-3 text-[13px] leading-6 text-[var(--muted)]">{caption}</p>
+            ) : null}
+            <Rule progress={status === "done" ? 1 : progress} />
+          </div>
         </div>
         <p className="sr-only" aria-live="polite">
           {live}
@@ -297,7 +307,7 @@ export function TimerScreen() {
 function Rule({ progress, className = "" }: { progress: number; className?: string }) {
   const amount = Math.min(100, Math.max(0, progress * 100));
   return (
-    <div className={`mt-6 h-px w-full bg-[var(--line)] lg:mt-10 ${className}`} aria-hidden>
+    <div className={`mt-4 h-px w-full bg-[var(--line)] ${className}`} aria-hidden>
       <div className="h-px bg-[var(--sage)]" style={{ width: `${amount}%` }} />
     </div>
   );
