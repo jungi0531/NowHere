@@ -67,7 +67,7 @@ export function WelcomeScreen() {
 
   return (
     <Frame footer={action()} footerClassName="lg:hidden">
-      <div className="pt-16 lg:grid lg:min-h-[62vh] lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,22rem)] lg:items-end lg:gap-x-20 lg:pt-[18vh]">
+      <div className="pt-16 lg:grid lg:min-h-[62vh] lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,22rem)] lg:items-end lg:gap-x-24 lg:pt-[18vh]">
         <div>
           <MetaLine />
           <h1 className="serif mt-16 text-[32px] leading-[1.45] lg:mt-10 lg:text-[64px]">지금여기</h1>

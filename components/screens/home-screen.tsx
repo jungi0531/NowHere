@@ -76,7 +76,7 @@ export function HomeScreen() {
           기록
         </Link>
       </div>
-      <div className="mt-8 lg:mt-20 lg:grid lg:min-h-[62vh] lg:grid-cols-[minmax(0,1fr)_minmax(280px,400px)] lg:items-center lg:gap-x-20">
+      <div className="mt-8 lg:mt-20 lg:grid lg:min-h-[62vh] lg:grid-cols-[minmax(0,1fr)_minmax(280px,400px)] lg:items-center lg:gap-x-24">
         <div>
           <MetaLine />
           <h1 className="serif mt-6 text-[32px] leading-[1.45] lg:text-[56px]">오늘의 숨</h1>

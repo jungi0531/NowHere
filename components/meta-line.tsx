@@ -23,5 +23,5 @@ export function MetaLine({ className = "" }: { className?: string }) {
     () => "",
   );
 
-  return <p className={`min-h-4 text-[12px] text-[var(--muted)] ${className}`}>{text}</p>;
+  return <p className={`eyebrow min-h-4 text-[12px] text-[var(--muted)] ${className}`}>{text}</p>;
 }

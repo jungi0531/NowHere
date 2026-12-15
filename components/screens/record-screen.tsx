@@ -104,7 +104,7 @@ export function RecordScreen() {
             void save(false);
           }}
         >
-          <label htmlFor="note" className="text-[12px] text-[var(--muted)]">
+          <label htmlFor="note" className="eyebrow text-[12px] text-[var(--muted)]">
             오늘 마음에 남은 것
           </label>
           <input

@@ -98,7 +98,7 @@ function SettingsSheet({ open, onClose }: { open: boolean; onClose: () => void }
           </button>
         </div>
 
-        <p className="text-[12px] text-[var(--faint)]">소리</p>
+        <p className="eyebrow text-[12px] text-[var(--faint)]">소리</p>
         <div role="radiogroup" aria-label="소리" className="mt-1 border-t border-[var(--line)]">
           {SOUNDS.map((mode) => {
             const selected = sound === mode.id;
@@ -135,7 +135,7 @@ function SettingsSheet({ open, onClose }: { open: boolean; onClose: () => void }
         </div>
 
         <div className="mt-8">
-          <p className="text-[12px] text-[var(--faint)]">화면</p>
+          <p className="eyebrow text-[12px] text-[var(--faint)]">화면</p>
           <div role="radiogroup" aria-label="화면" className="mt-1 flex gap-6">
             {THEMES.map((theme) => {
               const selected = choice === theme.id;

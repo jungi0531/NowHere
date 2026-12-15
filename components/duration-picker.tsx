@@ -26,7 +26,7 @@ export function DurationPicker({ mode, preset, customText, onPreset, onCustom, o
 
   return (
     <div>
-      <p className="mb-2 text-right text-[12px] leading-4 text-[var(--faint)]">분</p>
+      <p className="eyebrow mb-2 text-right text-[12px] text-[var(--faint)]">분</p>
       <div role="group" aria-label="명상 시간" className="border-t border-[var(--line)]">
       {PRESET_MINUTES.map((minutes) => {
         const selected = mode === "preset" && preset === minutes;

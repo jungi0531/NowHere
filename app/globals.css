@@ -15,7 +15,7 @@
   --sage: #9db5a4;
   --clay: #c4a48e;
   --eye: #f4efe6;
-  --line: rgba(44, 38, 34, 0.14);
+  --line: #d9d4cc;
   --grain: 0.045;
   color-scheme: light;
 }
@@ -29,7 +29,7 @@
   --sage: #b7cfc0;
   --clay: #d4b59a;
   --eye: #161311;
-  --line: rgba(243, 236, 227, 0.16);
+  --line: #3a342f;
   --grain: 0.07;
   color-scheme: dark;
 }
@@ -44,6 +44,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
+  line-height: 1.65;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -97,12 +99,19 @@ input {
 .serif {
   font-family: var(--font-serif), "Apple SD Gothic Neo", serif;
   font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 .num {
   font-family: var(--font-num), var(--font-serif), serif;
   font-weight: 300;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  letter-spacing: 0.06em;
+  line-height: 1.4;
 }
 
 .stage {
@@ -122,9 +131,9 @@ input {
 
 @media (min-width: 1024px) {
   .stage {
-    max-width: 1120px;
-    padding-right: 4.5rem;
-    padding-left: 4.5rem;
+    max-width: 1200px;
+    padding-right: 5rem;
+    padding-left: 5rem;
   }
 
   .dock {

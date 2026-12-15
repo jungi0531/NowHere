@@ -83,6 +83,7 @@ export function HistoryScreen() {
       {empty ? (
         <div className="pt-16 lg:grid lg:min-h-[52vh] lg:grid-cols-[minmax(220px,320px)_minmax(0,1fr)] lg:items-end lg:gap-x-20 lg:pt-24">
           <div>
+            <div className="mb-8 h-px w-8 bg-[var(--ink)]" />
             <h2 className="serif text-[32px] leading-[1.45] lg:text-[48px]">아직 비어 있어요</h2>
             <p className="mt-3 text-[15px] text-[var(--muted)]">첫 숨을 골라 볼까요</p>
           </div>
@@ -91,7 +92,7 @@ export function HistoryScreen() {
       ) : null}
 
       {summary && !empty ? (
-        <div className="mt-10 lg:mt-16 lg:grid lg:grid-cols-[minmax(180px,240px)_minmax(0,1fr)] lg:items-start lg:gap-x-16">
+        <div className="mt-10 lg:mt-20 lg:grid lg:grid-cols-[minmax(180px,240px)_minmax(0,1fr)] lg:items-start lg:gap-x-24">
           <div className="lg:sticky lg:top-10">
             <MetaLine />
             <p className="num mt-6 text-[40px] leading-none lg:text-[64px]">
@@ -106,7 +107,7 @@ export function HistoryScreen() {
           <div className="mt-10 lg:mt-0 lg:border-l lg:border-[var(--line)] lg:pl-12">
             {groups.map((group) => (
               <section key={group.day} className="mb-8">
-                <h2 className="text-[12px] tracking-wide text-[var(--faint)]">{group.label}</h2>
+                <h2 className="eyebrow text-[12px] text-[var(--faint)]">{group.label}</h2>
                 <ul>
                   {group.items.map((session) => (
                     <li key={session.id} className="border-b border-[var(--line)] py-6">
